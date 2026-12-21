@@ -28,6 +28,9 @@ pub fn dim(cell: ReferenceCellType) -> usize {
         ReferenceCellType::Hexahedron => 3,
         ReferenceCellType::Prism => 3,
         ReferenceCellType::Pyramid => 3,
+        ReferenceCellType::Unset => {
+            panic!("Cannot use unset cell type");
+        }
     }
 }
 /// Is the cell a simplex?
@@ -42,6 +45,9 @@ pub fn is_simplex(cell: ReferenceCellType) -> bool {
         ReferenceCellType::Hexahedron => false,
         ReferenceCellType::Prism => false,
         ReferenceCellType::Pyramid => false,
+        ReferenceCellType::Unset => {
+            panic!("Cannot use unset cell type");
+        }
     }
 }
 
@@ -91,6 +97,9 @@ pub fn vertices<T: RlstScalar>(cell: ReferenceCellType) -> Vec<Vec<T>> {
             vec![one, one, zero],
             vec![zero, zero, one],
         ],
+        ReferenceCellType::Unset => {
+            panic!("Cannot use unset cell type");
+        }
     }
 }
 
@@ -112,6 +121,9 @@ pub fn midpoint<T: RlstScalar>(cell: ReferenceCellType) -> Vec<T> {
             T::from(0.4).unwrap(),
             T::from(0.2).unwrap(),
         ],
+        ReferenceCellType::Unset => {
+            panic!("Cannot use unset cell type");
+        }
     }
 }
 
@@ -166,6 +178,9 @@ pub fn edges(cell: ReferenceCellType) -> Vec<Vec<usize>> {
             vec![2, 4],
             vec![3, 4],
         ],
+        ReferenceCellType::Unset => {
+            panic!("Cannot use unset cell type");
+        }
     }
 }
 
@@ -202,6 +217,9 @@ pub fn faces(cell: ReferenceCellType) -> Vec<Vec<usize>> {
             vec![1, 3, 4],
             vec![2, 3, 4],
         ],
+        ReferenceCellType::Unset => {
+            panic!("Cannot use unset cell type");
+        }
     }
 }
 
@@ -217,6 +235,9 @@ pub fn volumes(cell: ReferenceCellType) -> Vec<Vec<usize>> {
         ReferenceCellType::Hexahedron => vec![vec![0, 1, 2, 3, 4, 5, 6, 7]],
         ReferenceCellType::Prism => vec![vec![0, 1, 2, 3, 4, 5]],
         ReferenceCellType::Pyramid => vec![vec![0, 1, 2, 3, 4]],
+        ReferenceCellType::Unset => {
+            panic!("Cannot use unset cell type");
+        }
     }
 }
 
@@ -314,6 +335,9 @@ pub fn facet_normals<T: RlstScalar>(cell: ReferenceCellType) -> Vec<Vec<T>> {
             vec![one, zero, one],
             vec![zero, -one, -one],
         ],
+        ReferenceCellType::Unset => {
+            panic!("Cannot use unset cell type");
+        }
     }
 }
 
@@ -389,6 +413,9 @@ pub fn entity_types(cell: ReferenceCellType) -> Vec<Vec<ReferenceCellType>> {
             ],
             vec![ReferenceCellType::Pyramid],
         ],
+        ReferenceCellType::Unset => {
+            panic!("Cannot use unset cell type");
+        }
     }
 }
 
@@ -426,6 +453,9 @@ pub fn entity_indices(cell: ReferenceCellType) -> Vec<Vec<usize>> {
             vec![0, 0, 1, 2, 3],
             vec![0],
         ],
+        ReferenceCellType::Unset => {
+            panic!("Cannot use unset cell type");
+        }
     }
 }
 
@@ -441,6 +471,9 @@ pub fn entity_counts(cell: ReferenceCellType) -> Vec<usize> {
         ReferenceCellType::Hexahedron => vec![8, 12, 6, 1],
         ReferenceCellType::Prism => vec![6, 9, 5, 1],
         ReferenceCellType::Pyramid => vec![5, 8, 5, 1],
+        ReferenceCellType::Unset => {
+            panic!("Cannot use unset cell type");
+        }
     }
 }
 
@@ -617,6 +650,9 @@ pub fn connectivity(cell: ReferenceCellType) -> Vec<Vec<Vec<Vec<usize>>>> {
                 vec![0],
             ]],
         ],
+        ReferenceCellType::Unset => {
+            panic!("Cannot use unset cell type");
+        }
     }
 }
 

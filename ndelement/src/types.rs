@@ -2,6 +2,7 @@
 #[cfg(feature = "mpi")]
 use mpi::traits::Equivalence;
 use rlst::{DynArray, RlstScalar};
+use std::default::Default;
 use strum_macros::EnumIter;
 
 /// Interpolation points on an entity
@@ -45,9 +46,12 @@ pub enum MapType {
 
 /// The type of a reference cell
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-#[derive(EnumIter, Debug, PartialEq, Eq, Clone, Copy, Hash)]
+#[derive(EnumIter, Debug, PartialEq, Eq, Clone, Copy, Hash, Default)]
 #[repr(u8)]
 pub enum ReferenceCellType {
+    /// Unset values to act as a default
+    #[default]
+    Unset,
     /// A point
     Point,
     /// A line interval

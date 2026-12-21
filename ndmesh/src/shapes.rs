@@ -47,6 +47,9 @@ fn resample_cells_map_points<T: Scalar, const GDIM: usize, const NPTS: usize>(
             ReferenceCellType::Hexahedron => 8,
             ReferenceCellType::Prism => 6,
             ReferenceCellType::Pyramid => 5,
+            ReferenceCellType::Unset => {
+                panic!("Cannot use unset cell type");
+            }
         },
         NPTS,
         "Incorrect cell array shape"

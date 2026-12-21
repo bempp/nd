@@ -6,7 +6,7 @@ ndfunctionspace is an open-source Rust library for creating finite element DOF m
 You can use the latest release of ndfunctionspace by adding the following to `[dependencies]` section of your Cargo.toml file:
 
 ```toml
-ndfunctionspace = "0.4.0"
+ndfunctionspace = "0.5.0"
 ```
 
 ## Documentation

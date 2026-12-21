@@ -63,6 +63,9 @@ mod _ndelementrs {
                     RCT::Hexahedron => ReferenceCellType::Hexahedron,
                     RCT::Prism => ReferenceCellType::Prism,
                     RCT::Pyramid => ReferenceCellType::Pyramid,
+                    RCT::Unset => {
+                        panic!("Cannot use unset cell type.");
+                    }
                 }
             }
         }

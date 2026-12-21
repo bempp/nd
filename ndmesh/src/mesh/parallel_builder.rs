@@ -15,6 +15,7 @@ use mpi::{
 };
 use rlst::distributed_tools::{all_to_allv, scatterv, scatterv_root};
 use std::collections::{HashMap, HashSet};
+use std::default::Default;
 
 #[cfg(feature = "coupe")]
 use coupe::{KMeans, Partition, Point3D};
@@ -25,12 +26,12 @@ use scotch::{Architecture, Graph, Strategy, graph};
 /// A simple struct to hold chunked data. The data is a long
 /// array and `idx_bounds` is a vector sunch that `chunks[idx_bounds[i]..idx_bounds[i+1]]`
 /// is one chunk. The last element of `idx_bounds` is the length of the data array.
-struct ChunkedData<T: Equivalence + Copy> {
+struct ChunkedData<T: Equivalence + Default + Copy> {
     data: Vec<T>,
     idx_bounds: Vec<usize>,
 }
 
-impl<T: Equivalence + Copy> ChunkedData<T> {
+impl<T: Equivalence + Default + Copy> ChunkedData<T> {
     /// Return a vector with the number of elements per chunk.
     fn counts(&self) -> Vec<usize> {
         self.idx_bounds

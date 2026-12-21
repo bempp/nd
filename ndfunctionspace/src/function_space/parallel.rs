@@ -129,7 +129,7 @@ enum DofIndex {
     Ghost(usize, usize, usize),
 }
 
-#[derive(Equivalence, Debug, Clone, PartialEq)]
+#[derive(Equivalence, Debug, Clone, PartialEq, Default)]
 struct GhostEntity {
     entity_type: ReferenceCellType,
     entity_index: usize,

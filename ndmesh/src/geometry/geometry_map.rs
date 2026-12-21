@@ -326,7 +326,7 @@ mod test {
         traits::FiniteElement,
         types::{Continuity, ReferenceCellType},
     };
-    use rand::{Rng, SeedableRng};
+    use rand::{RngExt, SeedableRng};
     use rand_chacha::ChaCha8Rng;
     use rlst::{DynArray, Lu, rlst_dynamic_array};
 

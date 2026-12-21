@@ -4,6 +4,8 @@ use crate::{traits::Mesh, types::Scalar};
 use crate::{traits::ParallelMesh, types::GraphPartitioner};
 #[cfg(feature = "mpi")]
 use mpi::traits::Communicator;
+#[cfg(feature = "mpi")]
+use std::default::Default;
 use std::fmt::Debug;
 use std::hash::Hash;
 
@@ -13,7 +15,7 @@ use std::hash::Hash;
 /// To build the actual mesh call [`Builder::create_mesh`].
 pub trait Builder {
     /// Type used as identifier of different entity types
-    type EntityDescriptor: Debug + PartialEq + Eq + Clone + Copy + Hash;
+    type EntityDescriptor: Default + Debug + PartialEq + Eq + Clone + Copy + Hash;
 
     /// The type of the mesh that the builder creates
     type Mesh: Mesh<EntityDescriptor = Self::EntityDescriptor>;

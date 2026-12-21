@@ -33,6 +33,9 @@ pub fn simplex_rule(
         ReferenceCellType::Hexahedron => simplex_rules::simplex_rule_hexahedron(npoints),
         ReferenceCellType::Prism => simplex_rules::simplex_rule_prism(npoints),
         ReferenceCellType::Pyramid => simplex_rules::simplex_rule_pyramid(npoints),
+        ReferenceCellType::Unset => {
+            panic!("Cannot use unset cell type");
+        }
     }
 }
 
@@ -48,6 +51,9 @@ pub fn available_simplex_rules(cell: ReferenceCellType) -> Vec<usize> {
         ReferenceCellType::Hexahedron => simplex_rules::available_rules_hexahedron(),
         ReferenceCellType::Prism => simplex_rules::available_rules_prism(),
         ReferenceCellType::Pyramid => simplex_rules::available_rules_pyramid(),
+        ReferenceCellType::Unset => {
+            panic!("Cannot use unset cell type");
+        }
     }
 }
 

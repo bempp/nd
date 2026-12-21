@@ -57,6 +57,9 @@ fn compute_derivative_count(nderivs: usize, cell_type: ReferenceCellType) -> usi
         ReferenceCellType::Hexahedron => (nderivs + 1) * (nderivs + 2) * (nderivs + 3) / 6,
         ReferenceCellType::Prism => (nderivs + 1) * (nderivs + 2) * (nderivs + 3) / 6,
         ReferenceCellType::Pyramid => (nderivs + 1) * (nderivs + 2) * (nderivs + 3) / 6,
+        ReferenceCellType::Unset => {
+            panic!("Cannot use unset cell type");
+        }
     }
 }
 
@@ -408,6 +411,9 @@ where
                     (|x| vec![x[1], x[0], x[2]]) as fn(&[TGeo]) -> Vec<TGeo>,
                 ),
             ],
+            ReferenceCellType::Unset => {
+                panic!("Cannot use unset cell type");
+            }
         } {
             let edim = reference_cell::dim(entity);
             let ref_pts = &new_pts[edim][entity_id];
@@ -935,6 +941,9 @@ mod test {
             ReferenceCellType::Hexahedron => vec![8, 12, 6, 1],
             ReferenceCellType::Prism => vec![6, 9, 5, 1],
             ReferenceCellType::Pyramid => vec![5, 8, 5, 1],
+            ReferenceCellType::Unset => {
+                panic!("Cannot use unset cell type");
+            }
         }
         .iter()
         .enumerate()

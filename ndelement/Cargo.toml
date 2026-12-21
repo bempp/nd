@@ -7,7 +7,7 @@ default = []
 
 [package]
 name = "ndelement"
-version = "0.4.0-dev"
+version = "0.5.0"
 edition = "2024"
 authors = ["Matthew Scroggs <rust@mscroggs.co.uk>"]
 description = "Finite element definition library."
@@ -22,18 +22,18 @@ crate-type = ["lib"]
 
 [dependencies]
 bempp-quadrature = { version = "0.1.0" }
-itertools = "0.14.*"
+itertools = "0.16.0"
 mpi = { version = "0.8.2", optional = true }
 num = "0.4"
-rlst = "0.6"
-serde = { version = "1.0.228", features = ["derive"], optional = true }
-strum = "0.27"
-strum_macros = "0.27"
-quadraturerules = "0.9.1"
+rlst = "0.12"
+serde = { version = "1.0.230", features = ["derive"], optional = true }
+strum = "0.28"
+strum_macros = "0.28"
+quadraturerules = "0.13.0"
 
 [dev-dependencies]
 paste = "1.*"
-approx = "0.5"
+approx = "0.7"
 
 [target.'cfg(target_os = "macos")'.dev-dependencies]
 blas-src = { version = "0.14", features = ["accelerate"]}

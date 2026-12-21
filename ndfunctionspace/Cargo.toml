@@ -5,7 +5,7 @@ mpi = ["dep:mpi", "ndelement/mpi", "ndmesh/mpi"]
 
 [package]
 name = "ndfunctionspace"
-version = "0.4.0-dev"
+version = "0.5.0"
 edition = "2024"
 authors = [
     "Matthew Scroggs <rust@mscroggs.co.uk>",
@@ -23,15 +23,14 @@ crate-type = ["lib"]
 [dependencies]
 ndelement = { path = "../ndelement" }
 ndmesh = { path = "../ndmesh" }
-itertools = "0.14.*"
+itertools = "0.16.0"
 mpi = { version = "0.8.2", optional = true }
-rlst = "0.6"
+rlst = "0.12"
 num = "0.4"
 
 [dev-dependencies]
-quadraturerules = "0.9.1"
-approx = "0.5"
-rlst = "0.6"
+quadraturerules = "0.13.0"
+approx = "0.7"
 
 [target.'cfg(target_os = "macos")'.dev-dependencies]
 blas-src = { version = "0.14", features = ["accelerate"]}
