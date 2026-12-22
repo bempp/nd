@@ -7,7 +7,7 @@ default = []
 
 [package]
 name = "ndelement"
-version = "0.5.0"
+version = "0.5.0-dev"
 edition = "2024"
 authors = ["Matthew Scroggs <rust@mscroggs.co.uk>"]
 description = "Finite element definition library."
