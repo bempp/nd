@@ -6,9 +6,10 @@ coupe = ["dep:coupe"]
 scotch = ["dep:scotch"]
 mpi = ["dep:mpi", "rlst/mpi", "ndelement/mpi"]
 
+
 [package]
 name = "ndmesh"
-version = "0.5.0-dev"
+version = "0.5.0"
 edition = "2024"
 authors = [
     "Timo Betcke <timo.betcke@gmail.com>",
@@ -29,7 +30,7 @@ crate-type = ["lib"]
 coupe = { version = "0.1.0", git = "https://github.com/LIHPC-Computational-Geometry/coupe.git", optional = true }
 itertools = "0.16.0"
 mpi = { version = "0.8.2", optional = true }
-ndelement = { version = "0.5.0" }
+ndelement = { path = "../ndelement" }
 num = "0.4"
 rlst = "0.12"
 serde = { version = "1.0.230", features = ["derive"], optional = true }

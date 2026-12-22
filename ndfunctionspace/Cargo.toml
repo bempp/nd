@@ -5,7 +5,7 @@ mpi = ["dep:mpi", "ndelement/mpi", "ndmesh/mpi"]
 
 [package]
 name = "ndfunctionspace"
-version = "0.5.0-dev"
+version = "0.5.0"
 edition = "2024"
 authors = [
     "Matthew Scroggs <rust@mscroggs.co.uk>",
@@ -21,8 +21,8 @@ name = "ndfunctionspace"
 crate-type = ["lib"]
 
 [dependencies]
-ndelement = { version = "0.5.0" }
-ndmesh = { version = "0.5.0" }
+ndelement = { path = "../ndelement" }
+ndmesh = { path = "../ndmesh" }
 itertools = "0.16.0"
 mpi = { version = "0.8.2", optional = true }
 rlst = "0.12"
